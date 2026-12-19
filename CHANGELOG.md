@@ -3,6 +3,16 @@
 格式依 [Keep a Changelog](https://keepachangelog.com/)；版本語意見
 `docs/dependency-contract.md`（ADE repos 鎖精確版本，major bump = 升級需動結構）。
 
+## [2.1.1] - 2026-12-19
+
+修正 update 覆寫 `.ade.json` 時遺失非 runner 管理欄位的問題。runner 只擴充對既有欄位的保留行為，不影響契約 A 與契約 B 的既有欄位語意，既存 ADE 與 Forge 升級不需要遷移。
+
+### 修正：update 保留 .ade.json 中的其他欄位
+
+**為什麼**：update 原本只以 `source`、`commit` 與 `workspaces` 三個欄位重建 `.ade.json`，團隊成員或工具自行加入 Forge 的其他欄位會在下一次 update 時靜默遺失。
+
+**怎麼做**：runner 改以既有的 `.ade.json` 為底，只覆寫 `source`、`commit` 與 `workspaces` 三個管理欄位，其餘欄位原樣保留；`docs/dependency-contract.md` 的契約 B 補上此規則，`tests/update.test.js` 加入對應測試。若 runner 未來停止使用某個欄位，該欄位會留在檔案中直到手動移除。
+
 ## [2.1.0] - 2026-11-19
 
 init 與 update 在終端機上完成時印出 ADE 的 logo 與本次安裝的摘要。runner 對契約 A、B 沒有變更，既存 ADE 升級 runner 不需要遷移。
