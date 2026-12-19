@@ -93,6 +93,21 @@ test('update 沿用 .ade.json 的 workspaces 設定並保留 symlink', () => {
   )
 })
 
+test('update 保留 .ade.json 中 runner 不認得的欄位，並照常更新自己管理的欄位', () => {
+  const { ade, work, cfgPath } = installed()
+  const before = readJson(cfgPath)
+  const extra = { tracker: { projects: ['ABC'] } }
+  fs.writeFileSync(cfgPath, JSON.stringify({ ...before, commit: 'stale', extra }))
+  fs.appendFileSync(path.join(ade, 'hub/knowledge/services/README.md'), '\n上游新知識\n')
+  git('add -A', ade)
+  git('commit -m update', ade)
+
+  runner.update(work)
+
+  const head = git('rev-parse HEAD', ade).toString().trim()
+  assert.deepStrictEqual(readJson(cfgPath), { ...before, commit: head, extra })
+})
+
 test('update 寫入途中失敗時，managed 內容、常駐區段檔與 .ade.json 回復原狀', () => {
   const { tmp, ade, work, cfgPath } = installed()
   fs.appendFileSync(path.join(ade, 'hub/knowledge/services/README.md'), '\n上游新知識\n')

@@ -77,6 +77,7 @@ revert 即可」。
   （`file:` 安裝不帶 `.git`）退 `git ls-remote <source> HEAD`；兩者都取不到（repo 尚無 commit）init 在寫檔前失敗。
   update 先 clone 並驗證知識庫與常駐區段（依上面兩種結構之一）存在才清 managed 區域——來源是空 repo 時既有安裝原封不動。注意歷史狀態：0.2.8 之前的 init 可能留下
   `source: null`；加 `workspaces` 欄位之前的檔案沒有該欄位。讀取端必須容忍缺省。
+  runner 只管理這三個欄位；update 必須原樣保留檔案中的其他欄位。
 - `CLAUDE.md`、`AGENTS.md` — 只動 `<!-- ADE:BEGIN -->`…`<!-- ADE:END -->` 之間；標記字串本身不可變更。
   兩份檔案寫入相同的區段：Claude Code 讀 `CLAUDE.md`，Codex、Cursor 與 Kiro 讀 `AGENTS.md`
 - `.ade/` — 整個目錄視為 managed，update 全刪重建
